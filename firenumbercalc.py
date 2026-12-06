@@ -70,6 +70,8 @@ def main():
     p.add_argument("--json", action="store_true", help="machine output")
     args = p.parse_args()
 
+    if args.rate == 0:
+        p.error("--rate must be above 0: a 0% withdrawal rate funds no spending, so there is no fire number to compute")
     if args.rate > 0.25:
         p.error("--rate is a withdrawal rate, 0.04 = 4%, not 4")
 

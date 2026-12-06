@@ -38,6 +38,10 @@ Extra working years                   2
 
 `--json` for machine output.
 
+`--rate` has to be above 0 and at most 0.25. A 0% withdrawal rate supports no
+spending, and a rate above 25% is a percent-point slip (`4` for `0.04`), so
+both are usage errors instead of numbers the tool quietly computes with.
+
 ## Honest limits
 
 The tool treats the withdrawal rate as a fixed input and computes in whole
