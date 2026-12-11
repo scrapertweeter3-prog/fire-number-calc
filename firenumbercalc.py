@@ -13,6 +13,7 @@ Stdlib only. Exit code 0 always (informational tool).
 
 import argparse
 import json
+import math
 import sys
 
 
@@ -79,6 +80,9 @@ def main():
     gap = gap_to_target(args.balance, target)
     flat, grown = budget_cost(args.balance, args.saving, target, args.returns, args.growth)
 
+    extra_years = (max(grown - flat, 0.0)
+                   if math.isfinite(flat) and math.isfinite(grown) else float("inf"))
+
     def fmt_years(y):
         return "never" if y == float("inf") else f"{y:.0f}"
 
@@ -87,7 +91,7 @@ def main():
         "gap": round(gap, 2),
         "years_flat_budget": fmt_years(flat),
         "years_growing_budget": fmt_years(grown),
-        "extra_years_from_growing_budget": fmt_years(max(grown - flat, 0.0)),
+        "extra_years_from_growing_budget": fmt_years(extra_years),
     }
     if args.json:
         print(json.dumps(out, indent=2))
@@ -103,7 +107,7 @@ def main():
         print(f"Years, flat budget         {fmt_years(flat):>12}")
         if args.growth > 0:
             print(f"Years, growing budget      {fmt_years(grown):>12}")
-            print(f"Extra working years        {fmt_years(max(grown - flat, 0.0)):>12}")
+            print(f"Extra working years        {fmt_years(extra_years):>12}")
 
 
 if __name__ == "__main__":
