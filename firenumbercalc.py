@@ -86,9 +86,10 @@ def main():
         "fire_number": round(target, 2),
         "gap": round(gap, 2),
         "years_flat_budget": fmt_years(flat),
-        "years_growing_budget": fmt_years(grown),
-        "extra_years_from_growing_budget": fmt_years(max(grown - flat, 0.0)),
     }
+    if args.growth > 0:
+        out["years_growing_budget"] = fmt_years(grown)
+        out["extra_years_from_growing_budget"] = fmt_years(max(grown - flat, 0.0))
     if args.json:
         print(json.dumps(out, indent=2))
         return
